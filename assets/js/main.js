@@ -34,7 +34,7 @@
 
   /* スクロール演出（フェードイン） */
   const targets = document.querySelectorAll(
-    ".feature-card, .service-card, .symptom-card, .flow__item, .price-card, .voice-card, .voice__rank, .section__head, .about__body, .about__stats li, .access__info, .access__map, .faq__item, .worries__list li"
+    ".feature-card, .service-card, .symptom-card, .flow__item, .price-card, .voice-card, .voice__rank, .news__col, .section__head, .about__body, .about__media, .about__stats li, .access__info, .access__map, .faq__item, .worries__list li"
   );
   targets.forEach((el) => el.classList.add("reveal"));
 

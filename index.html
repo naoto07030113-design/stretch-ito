@@ -64,10 +64,10 @@
           <li><a href="#services">施術メニュー</a></li>
           <li><a href="#symptoms">症状別</a></li>
           <li><a href="#price">料金</a></li>
-          <li><a href="#about">当院について</a></li>
           <li><a href="#voice">お客様の声</a></li>
+          <li><a href="#news">お知らせ</a></li>
+          <li><a href="#about">当院について</a></li>
           <li><a href="#access">アクセス</a></li>
-          <li><a href="#faq">よくある質問</a></li>
         </ul>
       </nav>
 
@@ -90,6 +90,7 @@
     <section class="hero" id="hero">
       <div class="hero__bg" aria-hidden="true"></div>
       <div class="hero__inner">
+        <div class="hero__content">
         <p class="hero__eyebrow">千葉県袖ケ浦市・長浦駅前 ｜ 鍼灸20年の実績</p>
         <h1 class="hero__title">
           <span class="hero__title-accent">再発しづらい身体へ。</span>
@@ -114,6 +115,12 @@
           <li>AI姿勢分析</li>
           <li>交通事故治療 対応</li>
         </ul>
+        </div>
+        <div class="hero__media">
+          <img src="assets/img/hero.jpg" alt="マンツーマンでストレッチ施術を行うスタッフ" width="1080" height="772" />
+          <span class="hero__media-badge">口コミ<b>★4.8</b><small>鍼灸部門 第1位</small></span>
+          <img class="hero__mascot" src="assets/img/mascot-grow.png" alt="" width="360" height="291" />
+        </div>
       </div>
     </section>
 
@@ -184,63 +191,49 @@
         <div class="services__grid">
           <article class="service-card service-card--feat">
             <span class="service-card__tag">人気</span>
-            <div class="service-card__icon" aria-hidden="true">
-              <svg viewBox="0 0 48 48" width="44" height="44"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M24 6v36M14 14c4 3 4 17 0 20M34 14c-4 3-4 17 0 20"/></svg>
-            </div>
+            <div class="service-card__photo"><img src="assets/img/acu.jpg" alt="美容鍼灸・経絡治療の施術" loading="lazy" width="1000" height="550" /></div>
             <h3>美容鍼灸・経絡治療</h3>
             <p class="service-card__time">体質・症状に合わせて</p>
             <p>鍼灸は体質や症状に合わせて施術でき、体調管理にぴったり。痛みが少なく、あとが残りにくいやさしい鍼灸をお試しください。</p>
           </article>
 
           <article class="service-card">
-            <div class="service-card__icon" aria-hidden="true">
-              <svg viewBox="0 0 48 48" width="44" height="44"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M24 8a6 6 0 1 1 0 12 6 6 0 0 1 0-12ZM16 40c0-6 3-12 8-12s8 6 8 12"/></svg>
-            </div>
+            <div class="service-card__photo"><img src="assets/img/stretch.jpg" alt="IMC式 猫背・背骨骨盤矯正の施術" loading="lazy" width="1000" height="550" /></div>
             <h3>IMC式 猫背・背骨骨盤矯正</h3>
             <p class="service-card__time">ボキボキしない矯正</p>
             <p>ボキボキ鳴らさない優しい施術。マンツーマンでリラックスできるストレッチのような運動で、お悩みの根本原因に迫ります。</p>
           </article>
 
           <article class="service-card">
-            <div class="service-card__icon" aria-hidden="true">
-              <svg viewBox="0 0 48 48" width="44" height="44"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M8 30 24 14l16 16M14 26v12h20V26M20 38v-8h8v8"/></svg>
-            </div>
+            <div class="service-card__photo"><img src="assets/img/accident.jpg" alt="交通事故治療・機器療法の様子" loading="lazy" width="1000" height="550" /></div>
             <h3>交通事故治療</h3>
             <p class="service-card__time">交通事故専門士が在籍</p>
             <p>むち打ち・後遺症が心配な方へ。交通事故での怪我・リハビリは、専門士が多数在籍する私たちにお任せください。</p>
           </article>
 
           <article class="service-card">
-            <div class="service-card__icon" aria-hidden="true">
-              <svg viewBox="0 0 48 48" width="44" height="44"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M10 30c6-2 10-10 14-14 3-3 8-2 10 2M16 38l6-6M30 12l8-8"/></svg>
-            </div>
+            <div class="service-card__photo"><img src="assets/img/counsel2.jpg" alt="パートナーストレッチの様子" loading="lazy" width="900" height="752" /></div>
             <h3>パートナーストレッチ</h3>
             <p class="service-card__time">柔軟性に合わせて</p>
             <p>一人ひとりの身体の柔軟性に合わせてマンツーマンで施術。日々の運動指導もオンラインで行います。</p>
           </article>
 
           <article class="service-card">
-            <div class="service-card__icon" aria-hidden="true">
-              <svg viewBox="0 0 48 48" width="44" height="44"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M24 10c8 0 14 5 14 12s-6 12-14 12c-2 0-4-.3-6-1l-7 3 2-7c-2-2-3-5-3-8 0-7 6-12 14-11Z"/></svg>
-            </div>
+            <div class="service-card__photo"><img src="assets/img/head.jpg" alt="アイケア＆ヘッドマッサージの施術" loading="lazy" width="900" height="643" /></div>
             <h3>アイケア＆ヘッドマッサージ</h3>
             <p class="service-card__time">ホットストーン使用</p>
             <p>ホットストーンを使用した心地の良い施術。不眠や眼精疲労でお悩みの方におすすめです。</p>
           </article>
 
           <article class="service-card">
-            <div class="service-card__icon" aria-hidden="true">
-              <svg viewBox="0 0 48 48" width="44" height="44"><circle cx="24" cy="24" r="14" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="24" cy="24" r="5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>
-            </div>
+            <div class="service-card__photo"><img src="assets/img/ear.jpg" alt="耳ツボの施術" loading="lazy" width="900" height="643" /></div>
             <h3>耳ツボ</h3>
             <p class="service-card__time">自然治癒力を高める</p>
             <p>耳にある反射区を刺激し、自然治癒力を高めます。ダイエットやストレスケア、体調管理のサポートに。</p>
           </article>
 
           <article class="service-card">
-            <div class="service-card__icon" aria-hidden="true">
-              <svg viewBox="0 0 48 48" width="44" height="44"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M18 12c8-4 16 0 16 10 0 8-6 14-6 14M18 12c-2 8 2 14 8 16M18 12v22"/></svg>
-            </div>
+            <div class="service-card__photo"><img src="assets/img/nail.jpg" alt="巻き爪補整のケア" loading="lazy" width="900" height="643" /></div>
             <h3>巻き爪補整</h3>
             <p class="service-card__time">専用補正具でケア</p>
             <p>痛みを伴う巻き爪に、専用の補正具を用いて優しくケア。日常生活での歩行がつらい方はご相談ください。</p>
@@ -478,9 +471,83 @@
       </div>
     </section>
 
+    <!-- ===== お知らせ・ブログ ===== -->
+    <section class="section news" id="news">
+      <div class="container">
+        <header class="section__head">
+          <p class="section__en">Information</p>
+          <h2 class="section__title">お知らせ・スタッフブログ</h2>
+          <p class="section__desc">キャンペーンやお役立ち情報を発信しています。</p>
+        </header>
+
+        <div class="news__cols">
+          <div class="news__col">
+            <h3 class="news__col-title">お知らせ <span>News</span></h3>
+            <ul class="news__list">
+              <li>
+                <a href="#" class="news__item">
+                  <span class="news__meta"><time datetime="2026-05-16">2026.05.16</time><span class="news__cat">お知らせ</span></span>
+                  <p class="news__ttl">巻き肩はストレッチで改善できる？期待できる効果とセルフケア方法を解説</p>
+                </a>
+              </li>
+              <li>
+                <a href="#" class="news__item">
+                  <span class="news__meta"><time datetime="2026-04-16">2026.04.16</time><span class="news__cat news__cat--camp">キャンペーン</span></span>
+                  <p class="news__ttl">猫背矯正キャンペーン開催中！</p>
+                </a>
+              </li>
+              <li>
+                <a href="#" class="news__item">
+                  <span class="news__meta"><time datetime="2026-02-02">2026.02.02</time><span class="news__cat">お知らせ</span></span>
+                  <p class="news__ttl">2月の肩こり・首こり・頭痛に｜鍼灸経絡施術で内側から整えるケア</p>
+                </a>
+              </li>
+            </ul>
+            <a href="#" class="news__more">お知らせ一覧へ →</a>
+          </div>
+
+          <div class="news__col">
+            <h3 class="news__col-title">スタッフブログ <span>Blog</span></h3>
+            <ul class="news__list news__list--blog">
+              <li>
+                <a href="#" class="blog__item">
+                  <span class="blog__thumb"><img src="assets/img/head.jpg" alt="" loading="lazy" width="900" height="643" /></span>
+                  <span class="blog__body">
+                    <span class="news__meta"><time datetime="2026-06-11">2026.06.11</time><span class="news__cat">頭・首の症状</span></span>
+                    <span class="news__ttl">【眼精疲労に効くツボは首にもある？】首こり・頭痛までつながる原因と改善法を解説</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a href="#" class="blog__item">
+                  <span class="blog__thumb"><img src="assets/img/acu.jpg" alt="" loading="lazy" width="1000" height="550" /></span>
+                  <span class="blog__body">
+                    <span class="news__meta"><time datetime="2026-05-19">2026.05.19</time><span class="news__cat">不定愁訴</span></span>
+                    <span class="news__ttl">胃腸の疲れに鍼灸は効く？</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a href="#" class="blog__item">
+                  <span class="blog__thumb"><img src="assets/img/neck.jpg" alt="" loading="lazy" width="800" height="534" /></span>
+                  <span class="blog__body">
+                    <span class="news__meta"><time datetime="2026-05-17">2026.05.17</time><span class="news__cat">頭・首の症状</span></span>
+                    <span class="news__ttl">朝起きたら首が回らない…寝違えを早く改善する方法を整骨院が解説！</span>
+                  </span>
+                </a>
+              </li>
+            </ul>
+            <a href="#" class="news__more">ブログ一覧へ →</a>
+          </div>
+        </div>
+        <p class="news__note">※ 記事リンクは現在ダミーです。公開時に各記事ページのURLへ差し替えてください。</p>
+      </div>
+    </section>
+
     <!-- ===== 当院について ===== -->
     <section class="section about" id="about">
-      <div class="container about__inner">
+      <div class="container">
+        <div class="about__inner">
         <div class="about__body">
           <p class="section__en">About us</p>
           <h2 class="about__title">お悩みの根本からのケアで、<br />健康な身体づくりをサポート</h2>
@@ -491,6 +558,11 @@
             スポーツトレーナーや柔道整復師など多彩なキャリアを持つスタッフが加わり、広々とした明るい院内で気持ちよく施術やストレッチを受けていただけます。どんな小さなお悩みにも、親身になって応えさせていただきます。
           </p>
           <p class="about__group">私たちイトーメディカルケアグループは、「患者様の健康サポーターとしての自負を持ち、その成果を追求し、地域社会の期待に応える。」を企業理念に、地域の皆様の健康をサポートしています。</p>
+        </div>
+        <figure class="about__media">
+          <img src="assets/img/staff.jpg" alt="ストレッチ鍼灸イトー整骨院のスタッフ集合写真" loading="lazy" width="1000" height="794" />
+          <img class="about__mascot" src="assets/img/mascot-moxa.png" alt="" loading="lazy" width="360" height="267" />
+        </figure>
         </div>
         <ul class="about__stats">
           <li><span class="about__num">20<small>年</small></span><span class="about__label">鍼灸施術の実績</span></li>
@@ -610,8 +682,9 @@
         <a href="#symptoms">症状別のお悩み</a>
         <a href="#flow">ご来院の流れ</a>
         <a href="#price">料金</a>
-        <a href="#about">当院について</a>
         <a href="#voice">お客様の声</a>
+        <a href="#news">お知らせ・ブログ</a>
+        <a href="#about">当院について</a>
         <a href="#access">アクセス</a>
         <a href="#faq">よくある質問</a>
         <a href="#contact">ご予約・お問い合わせ</a>
