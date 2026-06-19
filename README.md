@@ -1,69 +1,65 @@
-# ストレッチ鍼灸イトー整骨院 ｜ Webサイト リニューアル
+# Treeline Supply
 
-千葉県袖ケ浦市・長浦駅前の「ストレッチ鍼灸イトー整骨院」の公式サイトを、
-既存サイト（https://www.str-ito-chiryoin.com/ ）の内容をもとにブラッシュアップ（リデザイン）した
-静的Webサイトです。
+A premium ski-equipment landing page with a dark alpine technical-gear theme.
+Built with **React + TypeScript + Vite + Tailwind CSS**, using local JPG frame
+sequences for scroll-driven motion.
 
-> 本リニューアルは、提供いただいた**元サイトの全文（PDF）**と**料金ページのスクリーンショット**の
-> 実コンテンツをもとに、内容を正確に反映して再構築しています。配色も元サイトのブランドカラー（グリーン）に合わせています。
+## Sections
 
-## 特徴・改善ポイント
+1. **Hero Ski Descent** — full-screen scroll-scrubbed sequence of 203 JPG frames
+   (`/assets/hero-ski-descent`) with a sticky stage, dark vignette/frost overlays,
+   Anton headline, scroll prompt, and a cyan→sunset vertical progress rail.
+2. **Gear Jump Scroll** — a second scroll-scrubbed sequence of 232 JPG frames
+   (`/assets/gear-jump-sequence`) where four gear cards slide into focus as the
+   skier approaches the lip, with a lime bottom progress bar.
+3. **Field Lookbook** — a 3-column grid of square product images
+   (`/assets/product-cards`) with thin caption bars that keep the products visible.
+4. **CTA / Final** — a glass panel over the dotted technical background with
+   pill CTA buttons and footer links.
 
-- **ブランドに合わせた信頼感あるデザイン** — 元サイトのブランドグリーン × 温かいゴールド／サンドの配色で、
-  鍼灸整骨院らしい「安心感」と「清潔感」を表現。明朝体の見出しで上質さを演出。
-- **コンバージョン重視の導線** — ヘッダーの電話CTA、ヒーローの予約ボタン、
-  スマホ用の画面下固定CTAバー（電話／予約）で、来院・予約へスムーズに誘導。
-- **わかりやすい情報設計** — 「お悩み → 選ばれる理由 → 施術メニュー → 症状 →
-  ご来院の流れ → 料金 → お客様の声 → アクセス → FAQ → 予約」の自然な縦読み構成。
-- **完全レスポンシブ** — PC／タブレット／スマホに最適化。ハンバーガーメニュー搭載。
-- **アクセシビリティ＆SEO** — セマンティックHTML、`aria` 属性、メタ情報、
-  OGP、構造化データ（JSON-LD / MedicalClinic）を実装。
-- **軽量・依存ゼロ** — フレームワーク不使用。HTML / CSS / 素のJavaScript のみ。
-  ビルド不要でそのまま公開できます。
-- **動きの演出** — スクロールに応じたフェードイン、FAQアコーディオン、
-  `prefers-reduced-motion` への配慮。
+## Design system
 
-## ファイル構成
+- **Fonts:** Anton (headings/logo/nav/product names), IBM Plex Mono (body &
+  technical metadata), Instrument Serif (italic accents).
+- **Colors:** deep graphite/navy background, ice/powder white text, lime
+  (`--color-gear`) and pale cyan (`--color-signal`) accents.
+- **Texture:** subtle dotted radial-gradient layer over dark sections (not over
+  product imagery).
+
+## Assets
+
+All runtime images are served from local `/assets/...` paths under `public/`.
+No GitHub raw, CloudFront, or external CDN URLs are referenced at runtime.
 
 ```
-.
-├── index.html              # トップページ（1ページ完結型）
-├── assets/
-│   ├── css/style.css       # スタイル一式
-│   ├── js/main.js          # ナビ・スクロール演出・FAQ など
-│   └── img/                # 元サイトから切り出した写真・マスコット
-└── README.md
+public/assets/hero-ski-descent/ezgif-frame-001.jpg … ezgif-frame-203.jpg
+public/assets/gear-jump-sequence/ezgif-frame-001.jpg … ezgif-frame-232.jpg
+public/assets/product-cards/kore-99-carbon-freeride-skis.png
+public/assets/product-cards/stormline-anorak-shell-jacket.png
+public/assets/product-cards/polar-vlt-22-ski-goggles.png
 ```
 
-## 写真について
+## Scroll mechanics
 
-ヒーロー・施術メニュー・スタッフ集合写真・カエルのマスコットなどの画像は、
-**元サイトの素材（提供PDF・料金ページ）から切り出し**、Web表示用にリサイズ・JPEG/PNG最適化して
-`assets/img/` に格納しています（合計 約0.5MB）。より高解像度の元データがあれば差し替え推奨です。
+Each sequence section is taller than the viewport with a `position: sticky`
+child pinned at `top: 0; height: 100vh`. On scroll/resize the active frame is
+computed as:
 
-## ローカルでの確認方法
+```
+start    = section.offsetTop
+range    = section.offsetHeight - window.innerHeight
+progress = clamp((window.scrollY - start) / range, 0, 1)
+frame    = Math.round(progress * (FRAME_COUNT - 1))
+```
 
-ビルド不要です。以下のいずれかで確認できます。
+Frames are preloaded with `new Image()` so scrubbing stays smooth. Scroll and
+resize listeners are registered passively and cleaned up on unmount.
+
+## Develop
 
 ```bash
-# そのままブラウザで index.html を開く
-# もしくは簡易サーバを起動
-python3 -m http.server 8000
-# → http://localhost:8000 にアクセス
+npm install
+npm run dev      # http://localhost:5173
+npm run build    # type-check + production build
+npm run preview
 ```
-
-## 掲載情報について
-
-院名・住所・電話番号・診療時間・アクセス・特徴・施術メニュー・**料金**・お客様の声などは、
-提供いただいた元サイトのPDFおよび料金ページのスクリーンショットの内容をもとに記載しています。
-
-### 公開前に差し替えが必要な箇所
-
-- **Web予約・LINE予約のリンク** — `#contact` セクションおよびアクセスのボタンは
-  現在 `href="#"` です。実際の予約システム／LINE公式アカウントのURLに差し替えてください。
-- **お知らせ／スタッフブログのリンク** — `#news` セクションの各記事リンクは現在ダミー（`href="#"`）です。
-  各記事ページのURL／一覧ページのURLに差し替えてください。CMS連携も検討可。
-- **写真の高解像度版** — 掲載写真は元素材から切り出したもので解像度が控えめです。
-  オリジナルの高解像度画像があれば差し替えると、より鮮明に表示されます。
-- **料金・診療時間など** — 変更があった場合は `index.html` の `#price` / `#access` /
-  フッター / 先頭の JSON-LD（構造化データ）をあわせて更新してください。
